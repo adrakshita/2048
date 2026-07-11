@@ -106,10 +106,50 @@ if (typeof document !== 'undefined') {
     [0,0,0,0]
   ];
   let score = 0;
+  let prev = null;
 
   addRandomTile(grid);
   addRandomTile(grid);
   render(grid, score);
+
+  let touchStartX = 0;
+  let touchStartY = 0;
+
+  document.addEventListener('touchstart', function(e) {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  });
+
+  document.addEventListener('touchmove', function(e) {
+    e.preventDefault();
+  }, { passive: false });
+
+  document.addEventListener('touchend', function(e) {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+
+    if (Math.abs(dx) < 30 && Math.abs(dy) < 30) return;
+
+    let direction;
+    if (Math.abs(dx) > Math.abs(dy)) {
+      direction = dx < 0 ? 'LEFT' : 'RIGHT';
+    } else {
+      direction = dy < 0 ? 'UP' : 'DOWN';
+    }
+
+    const result = move(grid, direction);
+    if (!result.changed) return;
+
+    prev = { grid: grid.map(r => [...r]), score };
+    grid = result.grid;
+    score += result.score;
+    addRandomTile(grid);
+    render(grid, score);
+
+    if (isGameOver(grid)) {
+      document.getElementById('message').textContent = 'Game Over!';
+    }
+  });
 
   document.addEventListener('keydown', function(e) {
     let direction = null;
@@ -125,6 +165,7 @@ if (typeof document !== 'undefined') {
 
     if (!result.changed) return;
 
+    prev = { grid: grid.map(r => [...r]), score };
     grid = result.grid;
     score += result.score;
     addRandomTile(grid);
@@ -133,6 +174,25 @@ if (typeof document !== 'undefined') {
     if (isGameOver(grid)) {
       document.getElementById('message').textContent = 'Game Over!';
     }
+  });
+
+  document.getElementById('undo').addEventListener('click', function() {
+    if (!prev) return;
+    grid = prev.grid;
+    score = prev.score;
+    prev = null;
+    document.getElementById('message').textContent = '';
+    render(grid, score);
+  });
+
+  document.getElementById('reset').addEventListener('click', function() {
+    grid = [[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];
+    score = 0;
+    prev = null;
+    addRandomTile(grid);
+    addRandomTile(grid);
+    document.getElementById('message').textContent = '';
+    render(grid, score);
   });
 }
 
