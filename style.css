@@ -1,0 +1,106 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #faf8ef;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+#container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 480px;
+}
+
+#header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+h1 {
+  font-size: 48px;
+  font-weight: bold;
+  color: #776e65;
+}
+
+#score {
+  font-size: 20px;
+  font-weight: bold;
+  color: #776e65;
+  background: #bbada0;
+  color: #f9f6f2;
+  padding: 8px 16px;
+  border-radius: 6px;
+}
+
+#controls {
+  display: flex;
+  gap: 10px;
+}
+
+#controls button {
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  background: #8f7a66;
+  color: #f9f6f2;
+  cursor: pointer;
+}
+
+#controls button:hover {
+  background: #776e65;
+}
+
+#grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 10px;
+  background: #bbada0;
+  border-radius: 8px;
+  padding: 10px;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+#grid div {
+  background: #cdc1b4;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(16px, 5vw, 36px);
+  font-weight: bold;
+  color: #776e65;
+}
+
+#grid div[data-value="2"]    { background: #eee4da; color: #776e65; }
+#grid div[data-value="4"]    { background: #ede0c8; color: #776e65; }
+#grid div[data-value="8"]    { background: #f2b179; color: #f9f6f2; }
+#grid div[data-value="16"]   { background: #f59563; color: #f9f6f2; }
+#grid div[data-value="32"]   { background: #f67c5f; color: #f9f6f2; }
+#grid div[data-value="64"]   { background: #f65e3b; color: #f9f6f2; }
+#grid div[data-value="128"]  { background: #edcf72; color: #f9f6f2; }
+#grid div[data-value="256"]  { background: #edcc61; color: #f9f6f2; }
+#grid div[data-value="512"]  { background: #edc850; color: #f9f6f2; }
+#grid div[data-value="1024"] { background: #edc53f; color: #f9f6f2; font-size: clamp(12px, 4vw, 28px); }
+#grid div[data-value="2048"] { background: #edc22e; color: #f9f6f2; font-size: clamp(12px, 4vw, 28px); }
+
+#message {
+  font-size: 24px;
+  font-weight: bold;
+  color: #f65e3b;
+  min-height: 32px;
+  text-align: center;
+}

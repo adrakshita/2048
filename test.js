@@ -14,7 +14,7 @@ function assert(description, actual, expected) {
   } else {
     console.log('FAIL: ' + description);
     console.log('  expected:', JSON.stringify(expected));
-    console.log('  got:     ', JSON.stringify(actual));
+    console.log('  got:     ', JSON.stringify(actual));a
     failed++;
   }
 }

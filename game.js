@@ -88,7 +88,11 @@ function render(grid, score) {
   for (let r = 0; r < 4; r++) {
     for (let c = 0; c < 4; c++) {
       const cell = document.createElement('div');
-      cell.textContent = grid[r][c] !== 0 ? grid[r][c] : '';
+      const val = grid[r][c];
+      if (val !== 0) {
+        cell.textContent = val;
+        cell.setAttribute('data-value', val);
+      }
       container.appendChild(cell);
     }
   }
